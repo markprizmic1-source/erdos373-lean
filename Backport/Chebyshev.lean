@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 
 /-! Lemmas of Mathlib v4.36.0 `Mathlib/NumberTheory/Chebyshev.lean` missing from Mathlib d13f23b7 (backported verbatim). -/
 /-!

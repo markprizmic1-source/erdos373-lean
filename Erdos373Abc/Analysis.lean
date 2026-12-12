@@ -1,7 +1,10 @@
+module
 
+public import Erdos373Abc.Basic
+public import Backport.WeakPNT
 
-import Erdos373Abc.Basic
-import Backport.WeakPNT
+@[expose] public section
+
 
 /-!
 # Erdős Problem 373 under abc: large solutions are impossible

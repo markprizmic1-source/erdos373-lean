@@ -1,6 +1,9 @@
+module
 
+public import Erdos373Abc.Bridge
 
-import Erdos373Abc.Bridge
+@[expose] public section
+
 
 /-!
 # Erdős Problem 373 under abc: what a solution forces

@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 
 /-! Two lemmas of Mathlib v4.36.0 missing from Mathlib d13f23b7 (proofs adapted). -/
 

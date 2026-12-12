@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Erdős Problem 373
@@ -10,6 +12,8 @@ and `16! = 14! 5! 2!`.
 The statement and the set `Erdos373.S` are copied verbatim from formal-conjectures
 (`FormalConjectures/ErdosProblems/373.lean`, theorem `Erdos373.erdos_373`, category research open).
 -/
+
+@[expose] public section
 
 open scoped Nat
 

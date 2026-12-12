@@ -1,5 +1,7 @@
-import OAI.NumberTheory.ABC.Main
-import Erdos373Abc
+module
+
+public import OAI.NumberTheory.ABC.Main
+public import Erdos373Abc
 
 /-!
 # Proof of the statement in `Challenge.lean`
@@ -10,6 +12,8 @@ statement, word for word, as `OAI.NumberTheory.ABC.abc` (github.com/openai/math,
 0a7d702ba75db81ba09de7600adeefcd637588c1, files under `OAI/`).
 -/
 
+@[expose] public section
+
 open scoped Nat
 
 namespace Erdos373
@@ -19,4 +23,3 @@ theorem erdos_373 : S.Finite :=
 
 end Erdos373
 
-#print axioms Erdos373.erdos_373

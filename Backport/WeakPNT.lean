@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 The PrimeNumberTheoremAnd contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,9 +8,12 @@ Authors: Jose Francisco Antonio Balderas, Vincent Beffara, Alex Kontorovich, Ter
 -/
 
 
-import Backport.Chebyshev
-import Mathlib
-import Backport.WienerIkehara
+public import Backport.Chebyshev
+public import Mathlib
+public import Backport.WienerIkehara
+
+@[expose] public section
+
 
 /-!
 # The weak prime number theorem

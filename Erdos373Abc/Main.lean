@@ -1,6 +1,9 @@
+module
 
+public import Erdos373Abc.Analysis
 
-import Erdos373Abc.Analysis
+@[expose] public section
+
 
 /-!
 # Erdős Problem 373 under abc: finiteness

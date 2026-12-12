@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 The PrimeNumberTheoremAnd contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,18 +8,21 @@ Authors: Jose Francisco Antonio Balderas, Vincent Beffara, Alex Kontorovich, Ter
 -/
 
 
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.NumberTheory.LSeries.Basic
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.NumberTheory.LSeries.Basic
 
-import Mathlib.Algebra.Order.Chebyshev
-import Backport.CompactSupport
-import Backport.Extra
-import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.MeasureTheory.Group.Circle
-import Mathlib.NumberTheory.LSeries.SumCoeff
+public import Mathlib.Algebra.Order.Chebyshev
+public import Backport.CompactSupport
+public import Backport.Extra
+public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.MeasureTheory.Group.Circle
+public import Mathlib.NumberTheory.LSeries.SumCoeff
+
+@[expose] public section
+
 
 /-!
 # The Wiener-Ikehara Tauberian theorem

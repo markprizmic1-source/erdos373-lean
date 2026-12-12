@@ -1,6 +1,9 @@
+module
 
+public import Mathlib
 
-import Mathlib
+@[expose] public section
+
 
 /-!
 # The abc conjecture of formal-conjectures, and explicit abc constants
