@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 373 (unconditional, via OpenAI's Lean proof of abc)"
+  description: >-
+    A Lean 4 proof that n! = a_1! a_2! ... a_k! with n - 1 > a_1 >= a_2 >= ... >= a_k >= 2 has only
+    finitely many solutions: the statement Erdos373.erdos_373 of formal-conjectures (set Erdos373.S,
+    copied verbatim), which formal-conjectures lists as open. The proof composes two Lean
+    developments: (1) Erdos373Abc.finite_of_abc, which derives the finiteness of Erdos373.S from the
+    statement of formal-conjectures' ABC.abc (registered as PALOMAR-2026-12-10-000029; merged into
+    formal-conjectures as erdos_373.variants.of_abc), and (2) OpenAI's Lean proof of exactly that
+    statement, OAI.NumberTheory.ABC.abc, from github.com/openai/math at commit
+    0a7d702ba75db81ba09de7600adeefcd637588c1 (12 December 2026). The 585 OpenAI modules that
+    OAI.NumberTheory.ABC.Main imports are included unchanged under OAI/ (Apache-2.0). Because
+    OpenAI's library pins Mathlib d13f23b7, which lacks the prime number theorem used by part (1),
+    the Mathlib v4.36.0 files for the weak prime number theorem (WeakPNT, WienerIkehara and their
+    missing prerequisites) are backported under Backport/; only proofs were adjusted, no statement.
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D85", "11B65", "11N05"]
+
+sources:
+  - title: "On factorials which are products of factorials"
+    authors:
+      - "Florian Luca"
+    type: "article"
+    location: "Mathematical Proceedings of the Cambridge Philosophical Society 143 (2007), no. 3, pp. 533-542"
+    relationship: "independently-proves"
+    note: >-
+      Proves, under the abc conjecture, that the equation has only finitely many nontrivial
+      solutions. The Lean proof of that implication (Erdos373Abc) uses its own argument.
+  - title: "The abc conjecture"
+    authors:
+      - "OpenAI"
+    type: "preprint"
+    location: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    relationship: "other"
+    note: >-
+      Manuscript accompanying OpenAI's Lean proof of the abc conjecture, which this package uses
+      (files under OAI/). The manuscript has not been refereed; the Lean proof is checked by the
+      kernel here.
+  - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (1975), Congressus Numerantium XVI (1976), pp. 25-44; https://users.renyi.hu/~p_erdos/1976-39.pdf"
+    relationship: "background"
+    note: "Source of the problem and of the conditional variants recorded in formal-conjectures."
+  - title: "Erdős Problem 373"
+    authors:
+      - "Thomas Bloom"
+    type: "website"
+    location: "https://www.erdosproblems.com/373"
+    relationship: "background"
+    note: "Problem statement and literature."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/373.lean"
+    relationship: "other"
+    note: >-
+      formal-conjectures statement Erdos373.erdos_373 (research open) and the variant
+      erdos_373.variants.of_abc; Erdos373.S is copied verbatim.
+  - id: "PALOMAR-2026-12-10-000029"
+    relationship: "builds-on"
+    note: "The implication abc => Erdos373.S finite (repository markprizmic1-source/erdos373-abc-lean, commit 7645045)."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "OpenAI's Lean proof of the abc conjecture (OAI.NumberTheory.ABC.abc), included unchanged under OAI/."
+
+status:
+  scope: >-
+    Formalized: Erdos373.S is finite, with no hypothesis. Not formalized: Hickerson's conjecture that
+    16! = 14! 5! 2! is the largest solution (formal-conjectures erdos_373.variants.maximal_solution).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent compiled OpenAI's library, backported the prime number theorem, composed the two
+        developments, and compiled the result with lake.
+      cost:
+        wall_time: "about 1 hour for this package (the abc => #373 part took about 1.5 hours earlier)"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace, 2 CPU cores"
+      prompting_notes: >-
+        The maintainer asked for the conditional results to be made unconditional once OpenAI's abc
+        proof appeared, and approved publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problem and approved publication. All Lean code is checked by the Lean
+    kernel; there was no line-by-line human review. The abc proof is OpenAI's, unmodified.
+
+fidelity:
+  divergences: >-
+    None. The conclusion is the statement of formal-conjectures' Erdos373.erdos_373 with
+    Erdos373.S copied verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.34.1 and Mathlib d13f23b7 succeeds with no sorry outside
+    Challenge.lean; #print axioms Erdos373.erdos_373 gives propext, Classical.choice and
+    Quot.sound. OpenAI's abc proof has not been reviewed by human mathematicians.
+
+alignment:
+  namespace: "Erdos373"
+  statements:
+    - source: "formal-conjectures Erdos373.erdos_373: the set Erdos373.S is finite"
+      lean: "Erdos373.erdos_373"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional."
+
+acknowledgements: >-
+  OpenAI (Lean proof of the abc conjecture); Mathlib (prime number theorem, Bertrand's postulate);
+  the formal-conjectures project for the statements.
