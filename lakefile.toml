@@ -8,13 +8,10 @@ autoImplicit = false
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "OAI"
-
-[[lean_lib]]
-name = "Backport"
 
 [[lean_lib]]
 name = "Erdos373Abc"

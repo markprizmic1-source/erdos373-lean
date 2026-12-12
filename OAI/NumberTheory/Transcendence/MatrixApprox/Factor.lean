@@ -38,13 +38,13 @@ def basisMap (f : n → m) : Matrix m n K := (1 : Matrix m m K).submatrix id f
 
 theorem basisMap_apply [DecidableEq m] (f : n → m) (i j) :
     basisMap K f i j = if i = f j then 1 else 0 := by
-  simp only [basisMap, submatrix_apply, one_apply, id_eq]
+  simp only [basisMap, submatrix_apply, Matrix.one_apply, id_eq]
   congr
 
 @[simp]
 theorem basisMap_id [DecidableEq m] :
     basisMap K (id : m → m) = 1 := by
-  ext; rw [basisMap_apply, one_apply]; rfl
+  ext; rw [basisMap_apply, Matrix.one_apply]; rfl
 
 theorem basisMap_transpose (e : m ≃ n) :
     (basisMap K e)ᵀ = basisMap K e.symm := by
@@ -71,13 +71,13 @@ theorem mul_basisMap [Fintype n] (A : Matrix m n K) (f : p → n) :
     A * basisMap K f = A.submatrix id f := by
   classical
   ext
-  simp [mul_apply, basisMap_apply]
+  simp [Matrix.mul_apply, basisMap_apply]
 
 theorem basisMap_transpose_mul [Fintype m] (f : p → m) (A : Matrix m n K) :
     (basisMap K f)ᵀ * A = A.submatrix f id := by
   classical
   ext
-  simp [mul_apply, basisMap_apply]
+  simp [Matrix.mul_apply, basisMap_apply]
 
 theorem submatrix_eq [Fintype m] [Fintype n] (A : Matrix m n K) (f : p → m) (g : q → n) :
     A.submatrix f g = (basisMap K f)ᵀ * A * basisMap K g := by
@@ -99,33 +99,33 @@ theorem basisMap_left_inv [Fintype p] [DecidableEq m] (hf : Function.Injective f
   classical
   rw [basisMap_transpose_mul]
   ext i j
-  simp only [submatrix_apply, id_eq, basisMap_apply, one_apply, hf.eq_iff]
+  simp only [submatrix_apply, id_eq, basisMap_apply, Matrix.one_apply, hf.eq_iff]
 
 variable [Fintype m]
 
 theorem basisMap_mul_apply (hf : Function.Injective f) (A : Matrix m n K) (i j) :
     (basisMap K f * A) (f i) j = A i j := by
   classical
-  simp [mul_apply, basisMap_apply, hf.eq_iff]
+  simp [Matrix.mul_apply, basisMap_apply, hf.eq_iff]
 
 theorem basisMap_mul_apply_of_notMem {i} (hi : i ∉ Set.range f)
     (A : Matrix m n K) (j) :
     (basisMap K f * A) i j = 0 := by
   classical
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   refine Finset.sum_eq_zero (fun k _ => ?_)
   rw [basisMap_apply, ite_eq_right (fun e => hi ⟨k, e.symm⟩), zero_mul]
 
 theorem mul_basisMap_transpose_apply (hf : Function.Injective f) (A : Matrix n m K) (i j) :
     (A * (basisMap K f)ᵀ) i (f j) = A i j := by
   classical
-  simp [mul_apply, basisMap_apply, hf.eq_iff]
+  simp [Matrix.mul_apply, basisMap_apply, hf.eq_iff]
 
 theorem mul_basisMap_transpose_apply_of_notMem {j} (hj : j ∉ Set.range f)
     (A : Matrix n m K) (i) :
     (A * (basisMap K f)ᵀ) i j = 0 := by
   classical
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   refine Finset.sum_eq_zero (fun k _ => ?_)
   rw [transpose_apply, basisMap_apply, ite_eq_right (fun e => hj ⟨k, e.symm⟩), mul_zero]
 
@@ -297,7 +297,7 @@ theorem det_minor_update_col [Field K] {f : p → m} {g : p → n}
   next hy =>
     subst y
     rw [submatrix_apply, Function.update_self]
-    simpa only [mul_apply, mul_comm, smul_eq_mul, submatrix_apply, id_eq] using
+    simpa only [Matrix.mul_apply, mul_comm, smul_eq_mul, submatrix_apply, id_eq] using
       (Matrix.ext_iff.mpr e x k).symm
   next hy =>
     rw [submatrix_apply, Function.update_of_ne hy]; rfl

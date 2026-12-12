@@ -43,8 +43,11 @@ lemma isometry_embedding : Isometry (embedding v) :=
   (InfinitePlace.Completion.isometry_extensionEmbedding v).comp (isometry_equivMathlib v)
 
 @[simp] lemma embedding_algebraMap (x : K) :
-    embedding v (algebraMap K (Place.inf v).Completion x) = v.embedding x :=
-  InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
+    embedding v (algebraMap K (Place.inf v).Completion x) = v.embedding x := by
+  change InfinitePlace.Completion.extensionEmbedding v ((Place.inf v).completionEquiv
+    ((Place.inf v).completionEquiv.symm (algebraMap K (Place.inf v).abv.Completion x))) = _
+  rw [RingEquiv.apply_symm_apply, AbsoluteValue.Completion.algebraMap_def]
+  exact InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
 
 @[simp] lemma norm_embedding (x) : ‖embedding v x‖ = ‖x‖ :=
   (isometry_embedding v).norm_map_of_map_zero (map_zero _) x

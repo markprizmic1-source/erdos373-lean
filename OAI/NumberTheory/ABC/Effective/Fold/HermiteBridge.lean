@@ -27,13 +27,13 @@ private theorem correct {M ι : Type} [Mul M] [Fintype ι] [DecidableEq ι]
   have cancel : red ℓ B * red ℓ R = 1 := by
     ext i j
     by_cases same : y i = y j
-    · rw [← inv, mul_apply, mul_apply]
+    · rw [← inv, Matrix.mul_apply, Matrix.mul_apply]
       apply Finset.sum_congr rfl
       intro k _
       by_cases eq : y i = y k
       · simp [red, B, eq]
       · rw [off k j (fun e => eq (same.trans e.symm)), mul_zero, mul_zero]
-    · rw [one_apply_ne (ne_of_apply_ne _ same), mul_apply]
+    · rw [one_apply_ne (ne_of_apply_ne _ same), Matrix.mul_apply]
       apply Finset.sum_eq_zero
       intro k _
       by_cases eq : y i = y k

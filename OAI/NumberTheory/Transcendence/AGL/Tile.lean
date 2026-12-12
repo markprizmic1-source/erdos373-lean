@@ -122,7 +122,7 @@ theorem entry_mul (f g : AGL ι R) (i : ι) (j : Option ι) :
       (if j = none then f.offset i else 0) := by
   cases j with
   | none => rw [ite_eq_left rfl]; rfl
-  | some _ => rw [ite_eq_right (by simp), add_zero]; exact mul_apply ..
+  | some _ => rw [ite_eq_right (by simp), add_zero]; exact Matrix.mul_apply ..
 
 theorem entry_mul_sub (f g : AGL ι R) (i : ι) (j : Option ι) :
     (f * g).entry i j - g.entry i j = (∑ k, (f.lin.val - 1) i k * g.entry k j) +
@@ -435,7 +435,7 @@ namespace Rare
 variable {X Y : Type*} {A B : ℕ} {p q : X → Prop}
 
 theorem mono [Finite X] (h : Rare A p) (hq : ∀ x, q x → p x) : Rare A q :=
-  (Nat.mul_le_mul_left _ (Nat.card_mono (s := q) (t := p) (Set.toFinite _) (fun _ => hq _))).trans h
+  (Nat.mul_le_mul_left _ (Nat.card_mono (s := {x | q x}) (t := {x | p x}) (Set.toFinite _) (fun _ => hq _))).trans h
 
 theorem weaken (h : Rare A p) (hB : B ≤ A) : Rare B p :=
   (Nat.mul_le_mul_right _ hB).trans h

@@ -173,6 +173,7 @@ noncomputable section
 namespace Fermion
 open Filter PowerSeries LaurentPolynomial
 open scoped Polynomial PowerSeries BigOperators
+open AddMonoidAlgebra (coeff)
 
 def poleEmbed (rev : Bool) (k : ℕ) (P : Polynomial ℤ) : LaurentPolynomial ℤ :=
   if rev then LaurentPolynomial.C ((-1)^k) * (T (-(k:ℤ)) * invert P.toLaurent)
@@ -246,7 +247,7 @@ theorem PoleApprox.trim (rev : Bool) (k : ℕ) (c : ℤ) (d : ℕ) :
   refine ⟨fun N ↦ approxPoly k c (N-d), fun N ↦ trimPole_eq_embed _ _ _ _, fun n ↦ ?_⟩
   filter_upwards [eventually_ge_atTop (n+d+1)] with N hN
   have hn : n < N-d := by omega
-  simp [approxPoly, Polynomial.coeff_monomial, hn]
+  simp [approxPoly, Polynomial.coeff_monomial, Finsupp.single_apply, hn]
 
 private theorem coeff_toLaurent_nat (P : Polynomial ℤ) (n : ℕ) :
     P.toLaurent.coeff n = P.coeff n := by

@@ -226,19 +226,19 @@ section
 variable [CommSemiring R]
 
 /-- Multilinear tensoring. -/
-def piKVecMulti : MultilinearMap R (fun i => μ i → R) ((∀ i, μ i) → R) where
+def piKVecMulti : MultilinearMap (RingHom.id R) (fun i => μ i → R) ((∀ i, μ i) → R) where
   toFun := piKVec
   map_update_add' _ _ _ _ := by
     funext
     simp only [Pi.add_apply, piKVec_update, add_mul]
   map_update_smul' _ _ _ _ := by
     funext
-    simp only [Pi.smul_apply, piKVec_update, smul_mul_assoc]
+    simp only [Pi.smul_apply, piKVec_update, smul_mul_assoc, RingHom.id_apply]
 
 theorem piKVecMulti_apply (v : ∀ i, μ i → R) : piKVecMulti v = piKVec v := rfl
 
 /-- Kronecker product as a multilinear map of its factors. -/
-def piKroneckerMulti : MultilinearMap R (fun i => Matrix (μ i) (ν i) R)
+def piKroneckerMulti : MultilinearMap (RingHom.id R) (fun i => Matrix (μ i) (ν i) R)
     (Matrix (∀ i, μ i) (∀ i, ν i) R) where
   toFun := piKronecker
   map_update_add' _ _ _ _ := by
@@ -246,7 +246,7 @@ def piKroneckerMulti : MultilinearMap R (fun i => Matrix (μ i) (ν i) R)
     ext
     exact add_mul _ _ _
   map_update_smul' _ _ _ _ := by
-    simp only [piKronecker_update]
+    simp only [piKronecker_update, RingHom.id_apply]
     ext
     exact mul_assoc _ _ _
 
@@ -356,10 +356,10 @@ theorem piKVecEquiv_symm_piKVec (v : ∀ i, μ i → R) :
 variable {E : Type*} [AddCommMonoid E] [Module R E]
 
 /-- Linearization. -/
-def piKVecLift : MultilinearMap R (fun i => μ i → R) E ≃ₗ[R] (((∀ i, μ i) → R) →ₗ[R] E) :=
+def piKVecLift : MultilinearMap (RingHom.id R) (fun i => μ i → R) E ≃ₗ[R] (((∀ i, μ i) → R) →ₗ[R] E) :=
   PiTensorProduct.lift.trans (piKVecEquiv.arrowCongr (LinearEquiv.refl _ _))
 
-theorem piKVecLift_piKVec (f : MultilinearMap R (fun i => μ i → R) E) (v : ∀ i, μ i → R) :
+theorem piKVecLift_piKVec (f : MultilinearMap (RingHom.id R) (fun i => μ i → R) E) (v : ∀ i, μ i → R) :
     piKVecLift f (piKVec v) = f v := by
   change PiTensorProduct.lift f (piKVecEquiv.symm _) = _
   rw [piKVecEquiv_symm_piKVec, PiTensorProduct.lift.tprod]

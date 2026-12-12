@@ -82,7 +82,7 @@ theorem top_taylor (hP : 0 < P) {x y : R}
     rw [map_add, top_add hP, hf, hg, top_add hP, map_add]
   | monomial n a =>
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       rcases lt_or_ge n P with hn|hn
       · exact top_taylor_small hP ((natDegree_monomial_le a).trans_lt hn) x y
       obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn

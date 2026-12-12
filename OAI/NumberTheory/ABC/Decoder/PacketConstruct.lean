@@ -81,7 +81,7 @@ private theorem compressed_mul_inv (ha : a ≤ 1) :
   intro C
   have e : C = (o.pointMat q g).submatrix (Aperture.embed ha) (Aperture.embed ha) := by
     ext
-    simp [C, mul_apply, testProj_apply ha]
+    simp [C, Matrix.mul_apply, testProj_apply ha]
   rw [e]
   exact ((triangular o q g).submatrix (Aperture.embed ha).injective).mul_inv
 
@@ -111,7 +111,7 @@ theorem exists_frameData (ha₀ : 0 ≤ a) (ha : a ≤ 1) : Nonempty (FrameData 
           rw [← e] at hv
           exact hv.not_ge i.property
         simp only [S, transpose_apply, testProj, of_apply, ite_eq_right this]
-      simp only [L, mul_apply, z, zero_mul, Finset.sum_const_zero]
+      simp only [L, Matrix.mul_apply, z, zero_mul, Finset.sum_const_zero]
     · refine ⟨(o.pointMat q g)⁻¹ * P, ?_, fun he => (h he).elim⟩
       rw [← Matrix.mul_assoc, (triangular o q g).mul_inv, Matrix.one_mul]
 

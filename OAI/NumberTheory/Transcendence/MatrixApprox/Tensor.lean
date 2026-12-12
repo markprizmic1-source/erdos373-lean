@@ -128,7 +128,7 @@ variable {A B : ∀ i, Matrix (m i) (n i) K} {r a : ι → ℝ}
 theorem telescoping {M : ι → Type*} {N : Type*}
     [Semiring K] [∀ i, AddCommGroup (M i)] [AddCommGroup N]
     [∀ i, Module K (M i)] [Module K N]
-    (f : MultilinearMap K M N) (A B : ∀ i, M i) :
+    (f : MultilinearMap (RingHom.id K) M N) (A B : ∀ i, M i) :
     ∃ D : ι → ∀ i, M i,
       (∀ i, D i i = A i - B i) ∧
       (∀ i j, j ≠ i → D i j = A j ∨ D i j = B j) ∧

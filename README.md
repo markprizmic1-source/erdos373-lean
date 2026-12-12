@@ -25,12 +25,13 @@ solution, remains open.
    533–542), conditional on abc.
 2. **abc.** On 12 December 2026 OpenAI published a Lean proof of the abc conjecture, `OAI.NumberTheory.ABC.abc`,
    in [openai/math](https://github.com/openai/math) (commit `0a7d702`). Its statement is word for word
-   formal-conjectures' `ABC.abc`. The 585 modules it depends on are included unchanged under `OAI/`
+   formal-conjectures' `ABC.abc`. The 585 modules it depends on are included under `OAI/`
    (Apache-2.0, see `LICENSE-APACHE-OAI`). They need only Mathlib.
-3. **Prime number theorem.** OpenAI's library pins Mathlib `d13f23b7`. That version does not yet have the prime
-   number theorem (`Nat.isEquivalent_primeCounting`, `Nat.eventually_exists_prime_mem_Ioc_sub`) that step 1 uses.
-   `Backport/` holds the Mathlib v4.36.0 files that prove it. Only proofs were adjusted, no statements;
-   see `Backport/README.md`.
+3. **Port to Lean v4.36.0.** OpenAI's library pins Lean v4.34.1 and Mathlib `d13f23b7`. Here it is built with Lean and
+   Mathlib v4.36.0, the versions of step 1. 36 of the 585 OpenAI files needed changes for the newer Mathlib, all
+   listed in `PORTING.patch` (a diff against openai/math 0a7d702). The statement of `OAI.NumberTheory.ABC.abc` is
+   unchanged. The changes are to proofs, renamed lemmas and induction-case names (`| h` → `| ind`); four uses of
+   `MultilinearMap R` became `MultilinearMap (RingHom.id R)`, the new spelling of the same type.
 
 `Solution.lean` composes steps 1 and 2.
 
@@ -41,7 +42,7 @@ lake exe cache get
 lake build
 ```
 
-Lean `v4.34.1`, Mathlib `d13f23b7`. `#print axioms Erdos373.erdos_373` gives `[propext, Classical.choice, Quot.sound]`.
+Lean `v4.36.0`, Mathlib `v4.36.0`. `#print axioms Erdos373.erdos_373` gives `[propext, Classical.choice, Quot.sound]`.
 
 ## Caveats
 
@@ -52,5 +53,7 @@ There was no line-by-line human review.
 ## Authorship and licences
 
 Mark Vladimir Prizmic (maintainer); the Lean code in `Erdos373Abc/`, `Solution.lean` and `Challenge.lean` was
-written with Claude (Anthropic). Our files: MIT (`LICENSE`). `OAI/`: © OpenAI, Apache-2.0. `Backport/`: © the Mathlib
-contributors, Apache-2.0.
+written with Claude (Anthropic). Our files: MIT (`LICENSE`). `OAI/`: © OpenAI, Apache-2.0, modified as listed in `PORTING.patch`.
+
+An earlier commit (2b0a261) built the same proof with OpenAI's original pins (Lean v4.34.1) and a backport of the
+prime number theorem; it is superseded by this version.

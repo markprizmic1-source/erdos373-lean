@@ -28,7 +28,7 @@ theorem entry_norm_prod_le (l : List (Matrix ι ι R)) {B : ℝ} (hB : 0 ≤ B)
       (blockDepth_lt_card _ i))
   induction l generalizing i with
   | nil =>
-    rw [List.prod_nil, one_apply]
+    rw [List.prod_nil, Matrix.one_apply]
     split <;> simp
   | cons A l ih =>
     specialize ih (fun a ha => ht _ (.tail _ ha)) (fun a ha => h _ (.tail _ ha))

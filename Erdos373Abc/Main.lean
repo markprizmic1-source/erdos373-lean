@@ -2,9 +2,6 @@ module
 
 public import Erdos373Abc.Analysis
 
-@[expose] public section
-
-
 /-!
 # Erdős Problem 373 under abc: finiteness
 
@@ -13,7 +10,7 @@ list of length at most `N!` (each `aᵢ! ≥ 2`, so `2^k ≤ n!`) with entries b
 finitely many such lists.
 -/
 
-
+@[expose] public section
 
 open Finset Filter
 open scoped Nat

@@ -1,10 +1,6 @@
 module
 
 public import Erdos373Abc.Basic
-public import Backport.WeakPNT
-
-@[expose] public section
-
 
 /-!
 # Erdős Problem 373 under abc: large solutions are impossible
@@ -26,7 +22,7 @@ large `L`. If `20 ℓ > L`, the second fact gives `A ≤ 20 m`, the prime number
 `m < n / (1 + e^800)`.
 -/
 
-
+@[expose] public section
 
 open Finset Filter
 open scoped Nat

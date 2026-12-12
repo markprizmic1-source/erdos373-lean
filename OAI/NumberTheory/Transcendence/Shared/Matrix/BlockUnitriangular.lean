@@ -87,21 +87,21 @@ protected theorem map [Zero S] {F : Type*} [FunLike F R S] [ZeroHomClass F R S]
 
 protected theorem smul [SMulZeroClass S R] (h : M.BlockStrictTriangular b) (a : S) :
     (a • M).BlockStrictTriangular b :=
-  fun _ _ hij => by rw [smul_apply, h hij, smul_zero]
+  fun _ _ hij => by rw [Matrix.smul_apply, h hij, smul_zero]
 
 end
 
 protected theorem add [Preorder α] [AddZeroClass R] (h : M.BlockStrictTriangular b)
     (k : N.BlockStrictTriangular b) : (M + N).BlockStrictTriangular b :=
-  fun _ _ hij => by rw [add_apply, h hij, k hij, add_zero]
+  fun _ _ hij => by rw [Matrix.add_apply, h hij, k hij, add_zero]
 
 protected theorem neg [Preorder α] [NegZeroClass R] (h : M.BlockStrictTriangular b) :
     (-M).BlockStrictTriangular b :=
-  fun _ _ hij => by rw [neg_apply, h hij, neg_zero]
+  fun _ _ hij => by rw [Matrix.neg_apply, h hij, neg_zero]
 
 protected theorem sub [Preorder α] [SubNegZeroMonoid R] (h : M.BlockStrictTriangular b)
     (k : N.BlockStrictTriangular b) : (M - N).BlockStrictTriangular b :=
-  fun _ _ hij => by rw [sub_apply, h hij, k hij, sub_eq_add_neg, neg_zero, add_zero]
+  fun _ _ hij => by rw [Matrix.sub_apply, h hij, k hij, sub_eq_add_neg, neg_zero, add_zero]
 
 protected theorem sum {ι : Type*} [Preorder α] [AddCommMonoid R] {s : Finset ι}
     {f : ι → Matrix m m R} (h : ∀ i ∈ s, (f i).BlockStrictTriangular b) :
@@ -117,7 +117,7 @@ theorem mul_of_le [Preorder α] (h : M.BlockStrictTriangular b)
     (k : ∀ ⦃i j⦄, N i j ≠ 0 → b i ≤ b j) :
     (M * N).BlockStrictTriangular b := by
   intro i j hij
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   refine Finset.sum_eq_zero fun l _ => ?_
   by_contra hne
   exact hij ((h.lt (left_ne_zero_of_mul hne)).trans_le (k (right_ne_zero_of_mul hne)))
@@ -133,7 +133,7 @@ theorem mul_blockTriangular [LinearOrder α] (h : M.BlockStrictTriangular b)
 theorem blockTriangular_mul [LinearOrder α] (h : N.BlockStrictTriangular b)
     (k : M.BlockTriangular b) : (M * N).BlockStrictTriangular b := by
   intro i j hij
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   refine Finset.sum_eq_zero fun l _ => ?_
   by_contra hne
   have hm : b i ≤ b l := le_of_not_gt fun hi => left_ne_zero_of_mul hne (k hi)
@@ -155,11 +155,11 @@ theorem depth_add_length_le {l : List (Matrix m m R)}
     blockDepth b i + l.length ≤ blockDepth b j := by
   induction l generalizing i with
   | nil =>
-    simp [one_apply] at hne
+    simp [Matrix.one_apply] at hne
     obtain ⟨rfl, _⟩ := hne
     simp
   | cons M l ih =>
-    rw [List.prod_cons, mul_apply] at hne
+    rw [List.prod_cons, Matrix.mul_apply] at hne
     obtain ⟨k, _, hk⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
     have hi := blockDepth_lt ((h M List.mem_cons_self).lt (left_ne_zero_of_mul hk))
     have hj := ih (fun N hn => h _ (List.mem_cons_of_mem _ hn)) (right_ne_zero_of_mul hk)
@@ -169,7 +169,7 @@ theorem depth_add_length_le {l : List (Matrix m m R)}
 theorem prod_eq_zero {l : List (Matrix m m R)}
     (h : ∀ M ∈ l, M.BlockStrictTriangular b) (hlen : Fintype.card m ≤ l.length) : l.prod = 0 := by
   ext i j
-  rw [zero_apply]
+  rw [Matrix.zero_apply]
   by_contra hne
   exact (blockDepth_lt_card b j).not_ge
     (hlen.trans (le_add_self.trans (depth_add_length_le h hne)))
@@ -193,7 +193,7 @@ theorem blockUnitriangular_one [Zero R] [One R] :
 
 theorem blockUnitriangular_iff [AddGroup R] [One R] :
     M.BlockUnitriangular b ↔ (M - 1).BlockStrictTriangular b := by
-  simp only [BlockUnitriangular, BlockStrictTriangular, sub_apply, sub_eq_zero]
+  simp only [BlockUnitriangular, BlockStrictTriangular, Matrix.sub_apply, sub_eq_zero]
 
 namespace BlockUnitriangular
 
@@ -220,7 +220,7 @@ theorem le (h : M.BlockUnitriangular b) (hij : M i j ≠ 0) : b i ≤ b j := by
 theorem mk (hd : ∀ i, M i i = 1) (hlt : ∀ ⦃i j⦄, i ≠ j → M i j ≠ 0 → b i < b j) :
     M.BlockUnitriangular b := by
   intro i j hij
-  rw [one_apply]
+  rw [Matrix.one_apply]
   split_ifs with hij'
   · subst j; exact hd _
   · exact of_not_not fun h => hij (hlt hij' h)
@@ -245,17 +245,17 @@ protected theorem map [Zero S] [One S] {F : Type*} [FunLike F R S]
     [ZeroHomClass F R S] [OneHomClass F R S]
     (h : M.BlockUnitriangular b) (f : F) : (M.map f).BlockUnitriangular b := by
   intro i j hij
-  rw [map_apply, h hij, one_apply, one_apply]
+  rw [map_apply, h hij, Matrix.one_apply, Matrix.one_apply]
   split <;> simp
 
 protected theorem fromBlocks [DecidableEq n] {c : n → α} {P : Matrix n n R}
     (h : M.BlockUnitriangular b) (k : P.BlockUnitriangular c) :
     (M.fromBlocks 0 0 P).BlockUnitriangular (Sum.elim b c) := by
   rintro (i|i) (j|j) hij <;> simp only [Sum.elim_inl, Sum.elim_inr] at hij
-  · simp [h hij, one_apply]
+  · simp [h hij, Matrix.one_apply]
   · simp
   · simp
-  · simp [k hij, one_apply]
+  · simp [k hij, Matrix.one_apply]
 
 end
 
@@ -274,14 +274,14 @@ protected theorem kronecker [DecidableEq n] [Preorder β] [MulZeroOneClass R]
 
 theorem add [AddZeroClass R] [One R] (h : M.BlockUnitriangular b)
     (k : N.BlockStrictTriangular b) : (M + N).BlockUnitriangular b :=
-  fun _ _ hij => by rw [add_apply, h hij, k hij, add_zero]
+  fun _ _ hij => by rw [Matrix.add_apply, h hij, k hij, add_zero]
 
 variable [Fintype m]
 
 protected theorem mul [NonAssocSemiring R] (h : M.BlockUnitriangular b)
     (k : N.BlockUnitriangular b) : (M * N).BlockUnitriangular b := by
   intro i j hij
-  rw [mul_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
+  rw [Matrix.mul_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
   · rw [h.diag, k hij, one_mul]
   intro l _ hne
   by_contra hn
@@ -333,7 +333,7 @@ protected theorem det (h : M.BlockUnitriangular b) : M.det = 1 := by
     ext i j
     have hb : blockDepth b i = blockDepth b j := i.prop.trans j.prop.symm
     change M i j = _
-    simp only [h' (not_lt_of_ge hb.ge), one_apply, Subtype.val_inj]
+    simp only [h' (not_lt_of_ge hb.ge), Matrix.one_apply, Subtype.val_inj]
   rw [he, det_one]
 
 theorem inv_mul (h : M.BlockUnitriangular b) : M⁻¹ * M = 1 := nonsing_inv_mul _ (by simp [h.det])

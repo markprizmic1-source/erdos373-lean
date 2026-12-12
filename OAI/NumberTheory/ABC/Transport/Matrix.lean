@@ -34,8 +34,8 @@ theorem discrepancy_mul [Fintype ι] [Fintype V] [Fintype B]
       (S ⊗ₖ (1 : Matrix V V K)) * discrepancy x y R +
       discrepancy y z S * (R ⊗ₖ (1 : Matrix B B K)) := by
   ext ⟨i, v⟩ ⟨j, b⟩
-  simp only [discrepancy_apply, mul_apply, Matrix.add_apply, Fintype.sum_prod_type,
-    Finset.sum_mul, kroneckerMap_apply, one_apply, mul_ite, ite_mul, zero_mul,
+  simp only [discrepancy_apply, Matrix.mul_apply, Matrix.add_apply, Fintype.sum_prod_type,
+    Finset.sum_mul, kroneckerMap_apply, Matrix.one_apply, mul_ite, ite_mul, zero_mul,
     mul_zero, mul_one, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
     ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
@@ -90,7 +90,7 @@ theorem entry_le (hR : RowCost R h) (i : ι) (j : κ) :
 
 theorem one [DecidableEq κ] : RowCost (1 : Matrix κ κ ℤ) 0 := by
   intro i
-  simp [one_apply, apply_ite]
+  simp [Matrix.one_apply, apply_ite]
 
 theorem submatrix {σ : Type} [Fintype σ] (hR : RowCost R h)
     (f : τ → ι) (g : σ ≃ κ) : RowCost (R.submatrix f g) h := by
@@ -107,7 +107,7 @@ theorem mul [Fintype τ] {S : Matrix κ τ ℤ}
   intro i
   calc
     _ ≤ ∑ t, ∑ j, |(R i j : ℝ)| * |(S j t : ℝ)| := by
-      simp only [mul_apply, Int.cast_sum, Int.cast_mul, ← abs_mul]
+      simp only [Matrix.mul_apply, Int.cast_sum, Int.cast_mul, ← abs_mul]
       exact Finset.sum_le_sum fun _ _ => Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ j, |(R i j : ℝ)| * Real.exp k := by
       rw [Finset.sum_comm]

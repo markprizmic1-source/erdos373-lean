@@ -233,7 +233,7 @@ theorem diagonal [DecidableEq m] {f : m → K} (h : ∀ i, ‖f i‖ ≤ exp a) 
   · simpa using (Real.exp_pos a).le
 
 theorem one [DecidableEq m] : MatSmall 0 (1 : Matrix m m K) := by
-  intro i j; rw [one_apply]; split <;> simp
+  intro i j; rw [Matrix.one_apply]; split <;> simp
 
 end MatSmall
 end small

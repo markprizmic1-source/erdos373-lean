@@ -213,7 +213,7 @@ private theorem iff_v : Starts n x ↔
     ∃ z, x = ofFull (verschiebung^[n] z) := by
   constructor
   · intro h
-    refine ⟨⟨fun k => (mathEquiv x).out.coeff (k+n)⟩, ?_⟩
+    refine ⟨WittVector.mk p (fun k => (mathEquiv x).out.coeff (k+n)), ?_⟩
     ext ⟨j, hj⟩
     rw [slot_ofFull]
     by_cases hj' : j < n

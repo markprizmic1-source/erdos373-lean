@@ -77,7 +77,7 @@ theorem jets_injective (hx : Function.Injective x) (hm : N ≤ ∑ i, m i) :
         iterate_derivative_X_pow_eq_C_mul, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X]
       exact congrFun (congrFun ha i) ⟨n, hn⟩
   funext r
-  have := congrArg (fun p => coeff p r.val) h
+  have := congrArg (fun p : Polynomial K => p.coeff r.val) h
   simpa [finsetSum_coeff, coeff_C_mul, coeff_X_pow, Fin.val_injective.eq_iff] using this
 
 theorem jets_bijective (hx : Function.Injective x) (hm : N = ∑ i, m i) :

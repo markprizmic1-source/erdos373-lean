@@ -129,7 +129,7 @@ lemma descent {x : σ} (P : MvPolynomial σ K → Prop)
     (hdiv : ∀ f, P f → r f = f → ∃ g, L * g = Y * f ∧ P g)
     {f : MvPolynomial σ K} (hf : P f) (h : r f = f) : f = 0 := by
   induction e : f.degreeOf x using Nat.strong_induction_on generalizing f with
-  | h n ih =>
+  | ind n ih =>
     by_contra hf0
     obtain ⟨g, hg, hgP⟩ := hdiv _ hf h
     have hne : L * g ≠ 0 := hg.symm ▸ mul_ne_zero hY hf0

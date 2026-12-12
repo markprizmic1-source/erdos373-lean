@@ -2,9 +2,6 @@ module
 
 public import Erdos373Abc.Bridge
 
-@[expose] public section
-
-
 /-!
 # Erdős Problem 373 under abc: what a solution forces
 
@@ -22,7 +19,7 @@ Let `n! = a₁! a₂! ⋯ a_k!` with `n - 1 > a₁ ≥ a₂ ≥ ⋯ ≥ a_k ≥ 
   the radicals).
 -/
 
-
+@[expose] public section
 
 open Finset
 open scoped Nat

@@ -12,10 +12,9 @@ project:
     formal-conjectures as erdos_373.variants.of_abc), and (2) OpenAI's Lean proof of exactly that
     statement, OAI.NumberTheory.ABC.abc, from github.com/openai/math at commit
     0a7d702ba75db81ba09de7600adeefcd637588c1 (12 December 2026). The 585 OpenAI modules that
-    OAI.NumberTheory.ABC.Main imports are included unchanged under OAI/ (Apache-2.0). Because
-    OpenAI's library pins Mathlib d13f23b7, which lacks the prime number theorem used by part (1),
-    the Mathlib v4.36.0 files for the weak prime number theorem (WeakPNT, WienerIkehara and their
-    missing prerequisites) are backported under Backport/; only proofs were adjusted, no statement.
+    OAI.NumberTheory.ABC.Main imports are included under OAI/ (Apache-2.0), ported from Lean v4.34.1
+    to Lean and Mathlib v4.36.0: 36 files needed proof-level changes for the newer Mathlib, listed in
+    PORTING.patch; the statement of OAI.NumberTheory.ABC.abc is unchanged.
   authors:
     - "Mark Vladimir Prizmic"
   license: "MIT"
@@ -72,7 +71,7 @@ related_formalizations:
     note: "The implication abc => Erdos373.S finite (repository markprizmic1-source/erdos373-abc-lean, commit 7645045)."
   - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
     relationship: "builds-on"
-    note: "OpenAI's Lean proof of the abc conjecture (OAI.NumberTheory.ABC.abc), included unchanged under OAI/."
+    note: "OpenAI's Lean proof of the abc conjecture (OAI.NumberTheory.ABC.abc), included under OAI/ and ported to Lean v4.36.0 (PORTING.patch)."
 
 status:
   scope: >-
@@ -88,8 +87,8 @@ automation:
       models: ["Claude Opus 5.5"]
       framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
       tool_setup: >-
-        An AI agent compiled OpenAI's library, backported the prime number theorem, composed the two
-        developments, and compiled the result with lake.
+        An AI agent compiled OpenAI's library, ported it from Lean v4.34.1 to v4.36.0, composed the
+        two developments, and compiled the result with lake.
       cost:
         wall_time: "about 1 hour for this package (the abc => #373 part took about 1.5 hours earlier)"
         spend_usd: "subscription-based"
@@ -112,7 +111,7 @@ review:
   reviewers:
     - "none"
   notes: >-
-    Machine-checked: lake build with Lean v4.34.1 and Mathlib d13f23b7 succeeds with no sorry outside
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
     Challenge.lean; #print axioms Erdos373.erdos_373 gives propext, Classical.choice and
     Quot.sound. OpenAI's abc proof has not been reviewed by human mathematicians.
 

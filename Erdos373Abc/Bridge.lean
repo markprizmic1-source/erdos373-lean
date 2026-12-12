@@ -2,9 +2,6 @@ module
 
 public import Mathlib
 
-@[expose] public section
-
-
 /-!
 # The abc conjecture of formal-conjectures, and explicit abc constants
 
@@ -17,7 +14,7 @@ the proofs in this package: a function `T : ℕ → ℕ` with `T n > 0` and
 `ε` is one more than the largest `c` among the finitely many exceptional triples for `ε`.
 -/
 
-
+@[expose] public section
 
 namespace ABC
 
